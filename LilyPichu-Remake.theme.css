@@ -1,0 +1,529 @@
+/**
+ * @name LilyPichu-Remake
+ * @author Nathan Sauret
+ * @description A theme based on LilyPichu (https://github.com/NYRI4/LilyPichu.git)
+ * @version 1.0
+ */
+@import url("https://nyri4.github.io/LilyPichu/main.css");
+
+/* Remove decorations */
+@import url("https://nyri4.github.io/LilyPichu/stuff/overlay.css");
+
+:root {
+    /* --- User variables --- */
+
+    /* Jumping GIF */
+    --jumping-gif: url("https://i.imgur.com/dCd49s0.gif");
+
+    /* Background (if you want an image replace it by :
+     *
+     *    - *-background-tertiary-alt: url("image-link"); without that => */
+    /* --background-tertiary-alt: #ffc7d4; */
+
+    /* Border-radius for the whole theme */
+    --border-radius: 25px;
+
+    /* --- Floating window size (edit these to taste) --- */
+    --app-width: 72vw;
+    --app-height: 90vh;
+
+    /* --- Detached profile popout (edit these to taste) --- */
+    --popout-width: 340px;
+    --popout-right: 20px;
+
+    --shadow-force: 1;
+}
+
+.theme-dark {
+    /* Text */
+    --text-normal: #f8e1e5 !important;
+    --header-primary: #f8e1e5 !important;
+    --interactive-normal: #fab1bd !important;
+
+
+    --text-muted: #e2c1c7 !important;
+    --interactive-muted: #ad8c91 !important;
+
+    --header-secondary: #e2c1c7 !important;
+    --interactive-hover: #e2c1c7 !important;
+    /* --interactive-active: #e2c1c7; */
+    --interactive-active: #fbefef !important;
+
+    /* --channels-default: #f8e1e5; */
+    --channels-default: #e2c1c7 !important;
+    --channel-icon: var(--channels-default) !important;
+    --icon-tertiary: var(--channels-default) !important;
+
+    /* Background color */
+    --background-primary: #5e3640 !important;
+    --background-secondary: #49292f !important;
+    --background-secondary-alt: #3b1d24 !important;
+    --background-tertiary: #291218 !important;
+    --background-floating: #221115 !important;
+    --background-accent: #c5536c !important;
+    --background-base-lowest:#3b1d24 !important;
+    --chat-background-default: var(--background-secondary-alt) !important;
+    --background-base-lower:var(--background-primary) !important;
+    --background-base-low: var(--background-primary) !important;
+
+    --app-background-frame: #771c311f !important;
+    --channeltextarea-background: var(--background-secondary) !important;
+    --modal-background: var(--background-primary) !important;
+    --background-modifier-hover: #5e36403b !important;
+    --background-modifier-active: #5e364058 !important;
+    --background-modifier-selected: #5e364068 !important;
+    --toast-background: #5e3640 !important;
+    --toast-header: #3b1d24 !important;
+    --toast-contents: var(--background-secondary) !important;
+    --toast-border: var(--background-secondary) !important;
+    --border-normal: var(--toast-border) !important;
+    --border-subtle: var(--toast-border) !important;
+    --input-background: var(--background-secondary) !important;
+
+    /* new vars */
+    --bg-base-secondary: var(--background-secondary-alt) !important;
+    --bg-base-tertiary: var(--background-tertiary) !important;
+    --bg-surface-raised: var(--background-secondary) !important;
+    --bg-overlay-floating: var(--background-secondary) !important;
+    --home-background: var(--background-primary) !important;
+    --chat-background: var(--background-primary) !important;
+    --background-surface-highest: var(--background-secondary) !important;
+    --background-surface-higher: var(--background-secondary-alt) !important;
+    --background-surface-high: var(--background-secondary) !important;
+    --card-primary-bg: var(--background-floating) !important;
+    --bg-overlay-chat: var(--background-primary) !important;
+    --bg-overlay-floating: var(--background-secondary) !important;
+    --background-mod-subtle:var(--background-secondary) !important;
+    --custom-channel-members-bg: var(--background-modifier-hover) !important;
+
+
+    /* Scrollbar */
+    --scrollbar-auto-thumb: var(--background-tertiary) !important;
+    --scrollbar-auto-track: var(--background-secondary-alt) !important;
+    --scrollbar-thin-thumb: var(--background-tertiary) !important;
+    --scrollbar-thin-track: transparent !important;
+
+    /* Other */
+    --channel-text-area-placeholder: var(--interactive-normal) !important;
+    --deprecated-quickswitcher-input-background: var(--background-primary) !important;
+}
+/* [class*="colorBrand"] {
+    color: #c5536c !important;
+}
+[class*="colorDefault"][class*="focused"],
+[class*="colorDefault"]:active:not([class*="hideInteraction"]) {
+    background-color: var(--background-modifier-hover) !important;
+} */
+
+/* Buttons */
+[class*="lookFilled"] {
+    background-color: #c5536c !important;
+}
+[class*="lookFilled"]:active,
+[class*="lookFilled"]:hover {
+    background-color: #b64a61 !important;
+}
+[class*="lookOutlined"]:not([class*="colorWhite"]) {
+    color: #c5536c !important;
+    border-color: #c5536c !important;
+}
+
+/* Hover background */
+[class*="colorDefault"][class*="focused"],
+[class*="colorDefault"]:active:not([class*="hideInteraction"]) {
+    color: var(--interactive-normal);
+}
+
+.theme-light {
+    /* Text */
+    --text-normal: #79444E !important;
+    --header-primary: #79444E !important;
+    --interactive-normal: #79444E !important;
+    --channels-default: #79444E !important;
+
+    /* --icon-tertiary: var(--channels-default) !important; */
+
+    --text-muted: #79444E !important;
+    --interactive-muted: #CF3F42 !important;
+
+    --header-secondary: #CF3F42 !important;
+    --interactive-hover: #be7d8c !important;
+    --interactive-active: #b36f7f !important;
+
+    /* Background color */
+    --background-primary: #FAF4F4 !important;
+    --background-secondary: #ffeeee !important;
+    --background-secondary-alt: #fdc7c7 !important;
+    --background-tertiary: #ffbbbb !important;
+    --background-floating: var(--background-tertiary) !important;
+    --background-gradient-highest: var(--background-tertiary) !important;
+    --background-accent: #c5536c !important;
+    --channeltextarea-background: var(--background-secondary) !important;
+    --background-modifier-hover: rgba(56, 31, 31, 0.062) !important;
+    --background-modifier-active: rgba(19, 12, 12, 0.123) !important;
+    --background-modifier-selected: rgba(31, 21, 21, 0.11) !important;
+    --app-background-frame: #FAF4F4 !important;
+
+    /* Scrollbar */
+    --scrollbar-auto-thumb: var(--background-tertiary) !important;
+    --scrollbar-auto-track: var(--background-secondary-alt) !important;
+    --scrollbar-thin-thumb: var(--background-tertiary) !important;
+    --scrollbar-thin-track: transparent !important;
+
+    /* new vars */
+    --bg-base-secondary: var(--background-secondary-alt) !important;
+    --bg-base-tertiary: var(--background-tertiary) !important;
+    --bg-surface-raised: var(--background-secondary) !important;
+    --bg-overlay-floating: var(--background-secondary) !important;
+    --home-background: var(--background-primary) !important;
+    --chat-background: var(--background-primary) !important;
+    --background-surface-highest: var(--background-secondary) !important;
+    --background-surface-higher: var(--background-secondary-alt) !important;
+    --background-surface-high: var(--background-secondary) !important;
+    --card-primary-bg: var(--background-floating) !important;
+    --bg-overlay-chat: var(--background-primary) !important;
+    --bg-overlay-floating: var(--background-secondary) !important;
+    --background-mod-subtle:var(--background-secondary) !important;
+    --custom-channel-members-bg: var(--background-modifier-hover) !important;
+
+    /* Other */
+    --deprecated-quickswitcher-input-background: var(--background-primary) !important;
+}
+
+[class*="colorDefault"][class*="focused"],
+[class*="colorDefault"]:active:not([class*="hideInteraction"]) {
+    background-color: var(--background-modifier-hover) !important;
+}
+
+/* Buttons */
+[class*="lookFilled"] {
+    background-color: #c5536c !important;
+}
+[class*="lookFilled"]:active,
+[class*="lookFilled"]:hover {
+    background-color: #b64a61 !important;
+}
+[class*="lookOutlined"]:not([class*="colorWhite"]) {
+    color: #c5536c !important;
+    border-color: #c5536c !important;
+}
+
+/* Hover background */
+[class*="colorDefault"][class*="focused"],
+[class*="colorDefault"]:active:not([class*="hideInteraction"]) {
+    color: var(--interactive-normal) !important;
+}
+
+/* ==========================================================================
+ *  Floating / resized main window so the background shows around it.
+ *  Anchored to #app-mount, a stable ID Discord has kept for years
+ *  (unlike its hashed classnames), so this survives client updates.
+ *  ========================================================================== */
+
+html, body {
+    background: url("https://i.imgur.com/4SE0q1r.png") !important;
+    background-size: cover !important;
+    background-position: center !important;
+}
+
+#app-mount {
+    position: fixed;
+    top: 50%;
+    margin-top: calc(var(--app-height) / -2) !important;
+    left: unset !important;
+    width: var(--app-width) !important;
+    height: var(--app-height) !important;
+    max-width: 100vw !important;
+    max-height: 100vh !important;
+    border-top-right-radius: var(--border-radius);
+    border-bottom-right-radius: var(--border-radius);
+    overflow: hidden !important;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, var(--shadow-force)) !important;
+}
+
+
+
+
+
+
+/*----------------------------------
+ Members list in servers
+------------------------------------*/
+[class*="membersWrap"] {
+    position: fixed !important;
+    top: 57vh !important;
+    right: 5vw !important;
+    left: unset !important;
+    transform: translateY(-50%) !important;
+    width: 20% !important;
+    max-height: 58vh !important;
+    z-index: 100 !important;
+    overflow: visible !important; /* keep this on the outer wrapper only */
+    background-color: transparent !important; /* move color to inner layer */
+}
+
+[class*="membersWrap"] > * {
+    width: 100% !important;
+    max-width: 20% !important;
+    max-height: 58vh !important;
+    box-sizing: border-box !important;
+    border-radius: var(--border-radius) !important;
+    overflow: scroll !important; /* this is what actually clips the square corners */
+    background-color: #4A2C32 !important;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, var(--shadow-force)) !important;
+}
+[class*="membersWrap"] * {
+    max-width: 100% !important;
+}
+*:has(> [class*="membersWrap"]) {
+    width: 0 !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
+}
+
+
+
+
+
+/*----------------------------------
+ Profile popup in server
+------------------------------------*/
+[class*="user-profile-popout"] {
+    position: fixed !important;
+    overflow: visible !important;
+    top: 68% !important;
+    right: 25.5vw !important;
+    transform: translateY(-50%) !important;
+    width: 20vw !important;
+    height: 40vh !important;
+    border-radius: var(--border-radius) !important;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, var(--shadow-force)) !important;
+}
+[id*="popout"] [class*="fill"] {
+    position: fixed !important;
+    overflow: visible !important;
+    width: 20vw !important;
+    height: 10.5vh !important;
+    border-top-left-radius: var(--border-radius) !important;
+    border-top-right-radius: var(--border-radius) !important;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, var(--shadow-force)) !important;
+}
+
+[class*="animatorLeft"] {
+    position: fixed !important;
+    overflow: visible !important;
+    right: 23.5vw !important;
+    width: 20vw !important;
+    height: 40vh !important;
+    border-radius: var(--border-radius) !important;
+}
+
+
+
+
+
+/*----------------------------------
+ The profile tab in private messages
+------------------------------------*/
+[class*="aside"] {
+    position: fixed !important;
+    top: 57vh !important;
+    right: 4.5vw !important;
+    left: unset !important;
+    transform: translateY(-50%) !important;
+    max-height: 58vh !important;
+    z-index: 100 !important;
+    border-radius: var(--border-radius) !important;
+    overflow: visible !important;
+    /* background-color: #FFC7D4; */
+    background-color: #ffc7d400;
+}
+/*Give round corners */
+[class*="aside"] > * {
+  border-radius: var(--border-radius) !important;
+  overflow: hidden !important; /* clip content to rounded inner box */
+  box-shadow: 0 10px 40px rgba(0, 0, 0, var(--shadow-force)) !important;
+}
+[class*="aside"],
+[class*="aside"] > * {
+    width: 100% !important;
+    max-width: 21vw !important;
+    box-sizing: border-box !important;
+}
+/* Collapse the now-empty container that used to host the member list,
+ *  without hiding membersWrap itself (still position:fixed elsewhere) */
+*:has(> [class*="aside"]) {
+    /* width: 0 !important; */
+    min-width: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
+}
+/* [class*="userPopoutOuter"],
+[role="dialog"][class*="profilePanel"] {
+    position: fixed !important;
+    top: 50% !important;
+    left: unset !important;
+    bottom: unset !important;
+    right: var(--popout-right) !important;
+    transform: translateY(-50%) !important;
+    width: var(--popout-width) !important;
+    max-height: 80vh !important;
+    z-index: 100 !important;
+    border-radius: var(--border-radius) !important;
+    overflow: hidden !important;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35) !important;
+} */
+/* the little pointer/arrow that normally points at the user you clicked
+ *  no longer makes sense once the card is detached, so hide it */
+/* [class*="userPopoutOuter"] [class*="arrow"],
+[role="dialog"][class*="profilePanel"] [class*="arrow"] {
+    display: none !important;
+} */
+
+
+
+
+
+/*----------------------------------
+ The panel with the user profile and quick access buttons
+------------------------------------*/
+[class*="panels_"] {
+    position: fixed !important;
+    top: 90vh !important;
+    right: 5vw !important;
+    left: unset !important;
+    transform: translateY(-50%) !important;
+    max-height: 100% !important;
+    z-index: 100 !important;
+    border-radius: var(--border-radius) !important;
+    overflow: visible !important;
+    background-color: #4A2C32;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, var(--shadow-force)) !important;
+}
+[class*="panels_"],
+[class*="panels_"] > * {
+    width: 100% !important;
+    max-width: 20vw !important;
+    max-height: 5vh !important;
+    box-sizing: border-box !important;
+}
+[class*="panels_"] * {
+    max-width: 100% !important;
+}
+/* Collapse the now-empty container that used to host the member list,
+ *  without hiding membersWrap itself (still position:fixed elsewhere) */
+*:has(> [class*="panels_"]) {
+    /* width: 0 !important; */
+    min-width: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
+}
+
+/*On vocal: panel*/
+[class*="containerRtcOpened"] {
+    position: fixed !important;
+    transform: translateY(-50%) !important;
+    z-index: 100 !important;
+}
+
+/*On vocal: connection (voice connected)*/
+[class*="connection"] {
+    position: fixed !important;
+    top: 7vh !important;
+    right: 0vw !important;
+    left: unset !important;
+    transform: translateY(-20%) !important;
+    height: 100% !important;
+    width: 100% !important;
+    z-index: 100 !important;
+    border-radius: var(--border-radius) !important;
+    overflow: visible !important;
+    background-color: #4A2C32;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, var(--shadow-force)) !important;
+}
+
+/*On vocal: vocal action buttons*/
+[class*="actionButtons"] {
+    position: fixed !important;
+    bottom: 4.5vh !important;
+    right: -4.5vw !important;
+    /* height: 100% !important; */
+    transform: translateY(10.5vh) !important;
+    z-index: 100 !important;
+    overflow: visible !important;
+    border-radius: var(--border-radius) !important;
+    background-color: #4A2C32;
+
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    padding: 8px !important;
+
+    box-shadow: 0 10px 40px rgba(0, 0, 0, var(--shadow-force)) !important;
+}
+
+
+
+
+
+/*----------------------------------
+ The media fullscreen interface
+------------------------------------*/
+[class*="carouselModal"] {
+    position: fixed !important;
+    z-index: 100 !important;
+}
+
+
+
+
+
+/*----------------------------------
+ Settings menu
+------------------------------------*/
+[class*="modal_"] {
+    position: fixed !important;
+    transform: translateX(20%) !important;
+    z-index: 100 !important;
+}
+
+
+
+
+
+/*----------------------------------
+ Text bar at bottom
+------------------------------------*/
+[class*="channelTextArea"] {
+    border-radius: var(--border-radius) !important;
+    z-index: 100 !important;
+    overflow: hidden !important; /* clip children to this shape */
+}
+
+
+
+[class*="activityPanel"] {
+    position: fixed !important;
+    top: 13vh !important;
+    right: -0.2vw !important;
+    /* height: 100% !important; */
+    transform: translateY(-100vh) !important;
+    z-index: 100 !important;
+    overflow: visible !important;
+    border-radius: var(--border-radius) !important;
+    background-color: #4A2C32;
+
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    padding: 8px !important;
+
+    box-shadow: 0 10px 40px rgba(0, 0, 0, var(--shadow-force)) !important;
+}
+
+
+
